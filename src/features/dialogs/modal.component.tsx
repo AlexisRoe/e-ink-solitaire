@@ -14,8 +14,10 @@ interface ModalProps {
   list?: boolean;
   /** Always use the full height, so the box never resizes with its content. */
   tall?: boolean;
-  /** Sit at the top edge, so an on-screen keyboard does not cover the dialog. */
-  top?: boolean;
+  /** Centre the content, e.g. for the result of a game. */
+  centered?: boolean;
+  /** Text is being entered: on touch devices the box moves up, clear of the on-screen keyboard. */
+  typing?: boolean;
 }
 
 /** Modal dialog shell: veil, framed box, focus on open, Escape closes. */
@@ -26,7 +28,8 @@ export function Modal({
   wide = false,
   list = false,
   tall = false,
-  top = false,
+  centered = false,
+  typing = false,
 }: ModalProps) {
   const boxRef = useRef<HTMLDivElement>(null);
 
@@ -44,12 +47,12 @@ export function Modal({
     return () => document.removeEventListener("keydown", onKey);
   }, [onClose]);
 
-  const boxClass = ["box", wide && "wide", list && "list", tall && "tall"]
+  const boxClass = ["box", wide && "wide", list && "list", tall && "tall", centered && "centered"]
     .filter(Boolean)
     .join(" ");
 
   return (
-    <div className={top ? "dlg top" : "dlg"}>
+    <div className={typing ? "dlg typing" : "dlg"}>
       <div
         className={boxClass}
         role="dialog"

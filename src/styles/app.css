@@ -252,8 +252,10 @@ button.sm {
   padding: 16px;
   z-index: 5;
 }
-.dlg.top {
-  align-items: flex-start;
+@media (pointer: coarse) {
+  .dlg.typing {
+    align-items: flex-start;
+  }
 }
 .box {
   position: relative;
@@ -511,4 +513,36 @@ td small {
 }
 .empty p {
   margin: 6px 0 0;
+}
+/* Result of a game: everything centred, with room between the sections. */
+.box.centered {
+  padding: 32px;
+  text-align: center;
+}
+.box.centered h2 {
+  font-size: 34px;
+}
+.box.centered .result {
+  margin: 28px 0;
+  padding: 18px 0;
+  border: solid var(--ink);
+  border-width: 2px 0;
+}
+.box.centered .result dd {
+  margin-top: 4px;
+  font-size: 32px;
+  line-height: 1.1;
+}
+.box .name-field {
+  flex-direction: column;
+  gap: 8px;
+}
+.box .name-field input {
+  width: 200px;
+  font-size: 28px;
+  font-weight: 700;
+  text-align: center;
+}
+.box.centered .row {
+  margin-top: 28px;
 }

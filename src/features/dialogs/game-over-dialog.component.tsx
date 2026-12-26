@@ -31,15 +31,22 @@ export function GameOverDialog({
   onAgain,
 }: GameOverDialogProps) {
   const [name, setName] = useState(lastName);
+  // Stays on after leaving the field, so the buttons do not move away under a tap.
+  const [typing, setTyping] = useState(false);
   const finish = () => onFinish(name.trim());
 
   return (
-    <Modal title={game.status === "won" ? "You won!" : "Game given up"} onClose={finish} top>
+    <Modal
+      title={game.status === "won" ? "You won!" : "Game given up"}
+      onClose={finish}
+      centered
+      typing={typing}
+    >
       <p>
         {MODE_NAMES[game.setup.mode]} ({setupText(game.setup)}
         {game.dealNumber !== null && `, deal ${game.dealNumber}`})
       </p>
-      <dl className="result">
+      <dl className="result spread">
         {score !== null && (
           <div>
             <dt>Score</dt>
@@ -55,7 +62,7 @@ export function GameOverDialog({
           <dd>{formatDuration(game.playedMs)}</dd>
         </div>
       </dl>
-      <label>
+      <label className="name-field">
         Your name
         <input
           type="text"
@@ -64,6 +71,7 @@ export function GameOverDialog({
           size={NAME_MAX_LENGTH}
           autoComplete="off"
           value={name}
+          onFocus={() => setTyping(true)}
           onChange={(event) => setName(event.target.value)}
           onKeyDown={(event) => {
             if (event.key === "Enter") finish();
