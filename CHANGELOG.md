@@ -1,0 +1,15 @@
+# Changelog
+
+All notable changes to this project. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions follow [Semantic Versioning](https://semver.org/). Detailed release documents are in [docs/releases](docs/releases) and published as [GitHub Releases](https://github.com/AlexisRoe/e-ink-solitaire/releases).
+
+## [1.0.0] – 2026-12-26
+
+First release. Release document: [docs/releases/v1.0.0.md](docs/releases/v1.0.0.md).
+
+### Added
+- **Three games:** Classic Solitaire, Spider and FreeCell, each with its rules explained and its own rule settings.
+- **Tap to play:** tap a card, then one of the outlined places it can go. Undo back to the first move.
+- **Resume:** the app opens with the open game exactly as you left it, or with the choice of games.
+- **History** with name, game, result, score, moves and time, plus statistics per game.
+- **Six card backs**, light and dark theme.
+- **Offline PWA** in landscape that updates itself.
