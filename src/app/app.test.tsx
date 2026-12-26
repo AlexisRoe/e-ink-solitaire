@@ -207,12 +207,13 @@ describe("history", () => {
     await click("History");
     expect(dialog().getByRole("cell", { name: "ALEX" })).toBeInTheDocument();
     expect(screen.getByTestId("stats")).toHaveTextContent("Played1Won0 (0 %)");
-    await userEvent.click(screen.getByRole("radio", { name: "FreeCell" }));
-    expect(dialog().getByText(/No games yet/)).toBeInTheDocument();
+    await userEvent.selectOptions(screen.getByRole("combobox", { name: "Show" }), "FreeCell");
+    expect(dialog().getByText("No games of FreeCell yet")).toBeInTheDocument();
 
     await click("Clear history", dialog());
     await click("Clear", dialog());
     expect(useHistoryStore.getState().entries).toEqual([]);
-    expect(screen.queryByRole("button", { name: "Clear history" })).toBeNull();
+    expect(dialog().getByText("No games yet")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Clear history" })).toBeDisabled();
   });
 });

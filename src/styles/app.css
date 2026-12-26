@@ -70,6 +70,7 @@ button:disabled {
 }
 button:focus-visible,
 input:focus-visible,
+select:focus-visible,
 a:focus-visible {
   outline: 3px dashed var(--ink);
   outline-offset: 2px;
@@ -302,6 +303,7 @@ button.sm {
   margin: 8px 0;
   font-size: 16px;
 }
+.box select,
 .box input[type="text"] {
   font: inherit;
   font-size: 16px;
@@ -454,6 +456,11 @@ th.n {
   font-size: 20px;
   font-weight: 700;
 }
+.result.spread {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+}
 td small {
   display: block;
 }
@@ -479,4 +486,29 @@ td small {
   background: var(--paper);
   border-bottom: 0;
   box-shadow: inset 0 -1px 0 var(--ink);
+}
+.box.tall {
+  height: min(92dvh, 100%);
+}
+.box.tall > .scroll {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  border-bottom: 2px solid var(--ink);
+}
+/* Fills the place of the missing rows. */
+.empty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  text-align: center;
+}
+.empty b {
+  font-size: 22px;
+}
+.empty p {
+  margin: 6px 0 0;
 }

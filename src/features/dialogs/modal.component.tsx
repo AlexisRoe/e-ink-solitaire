@@ -12,6 +12,8 @@ interface ModalProps {
   wide?: boolean;
   /** Keep everything but the `.scroll` area in place, e.g. for a long list. */
   list?: boolean;
+  /** Always use the full height, so the box never resizes with its content. */
+  tall?: boolean;
   /** Sit at the top edge, so an on-screen keyboard does not cover the dialog. */
   top?: boolean;
 }
@@ -23,6 +25,7 @@ export function Modal({
   children,
   wide = false,
   list = false,
+  tall = false,
   top = false,
 }: ModalProps) {
   const boxRef = useRef<HTMLDivElement>(null);
@@ -41,7 +44,9 @@ export function Modal({
     return () => document.removeEventListener("keydown", onKey);
   }, [onClose]);
 
-  const boxClass = ["box", wide && "wide", list && "list"].filter(Boolean).join(" ");
+  const boxClass = ["box", wide && "wide", list && "list", tall && "tall"]
+    .filter(Boolean)
+    .join(" ");
 
   return (
     <div className={top ? "dlg top" : "dlg"}>
