@@ -68,6 +68,34 @@ const evaluate = async (expression) => {
   return r.result.value;
 };
 
+/** Runs `fn` in the page. Values are passed as arguments, never put into the code. */
+const call = async (fn, ...args) => {
+  const { result } = await send("Runtime.evaluate", { expression: "globalThis" });
+  const r = await send("Runtime.callFunctionOn", {
+    functionDeclaration: fn.toString(),
+    objectId: result.objectId,
+    arguments: args.map((value) => ({ value })),
+    awaitPromise: true,
+    returnByValue: true,
+  });
+  if (r.exceptionDetails) {
+    throw new Error(r.exceptionDetails.exception?.description ?? r.exceptionDetails.text);
+  }
+};
+const seedStorage = (storage) => {
+  localStorage.clear();
+  for (const [key, value] of Object.entries(storage)) {
+    localStorage.setItem(key, JSON.stringify(value));
+  }
+};
+const clickOn = (label, selector) => {
+  const element = [...document.querySelectorAll(selector)].find(
+    (e) => e.textContent.trim() === label || e.getAttribute("aria-label") === label,
+  );
+  if (!element) throw new Error(`not found: ${label}`);
+  element.click();
+};
+
 await send("Page.enable");
 await send("Runtime.enable");
 await send("Log.enable");
@@ -83,22 +111,11 @@ for (const scene of scenes) {
   // Seed the storage on a page without the app: the app saves its game when it is left.
   await send("Page.navigate", { url: new URL("favicon.ico", BASE).href });
   await sleep(150);
-  await evaluate(
-    `localStorage.clear(); ${Object.entries(scene.storage ?? {})
-      .map(
-        ([k, v]) =>
-          `localStorage.setItem(${JSON.stringify(k)}, ${JSON.stringify(JSON.stringify(v))});`,
-      )
-      .join("")} true`,
-  );
+  await call(seedStorage, scene.storage ?? {});
   await send("Page.navigate", { url: BASE });
   await sleep(500);
   for (const step of scene.steps ?? []) {
-    if (step.click) {
-      await evaluate(
-        `(() => { const el = [...document.querySelectorAll(${JSON.stringify(step.within ?? "button")})].find(e => e.textContent.trim() === ${JSON.stringify(step.click)} || e.getAttribute("aria-label") === ${JSON.stringify(step.click)}); if (!el) throw new Error("not found: ${step.click}"); el.click(); return true; })()`,
-      );
-    }
+    if (step.click) await call(clickOn, step.click, step.within ?? "button");
     if (step.eval) await evaluate(step.eval);
     await sleep(step.wait ?? 120);
   }
