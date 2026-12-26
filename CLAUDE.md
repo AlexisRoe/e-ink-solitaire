@@ -27,6 +27,8 @@ Use `npm ci` to install, then `npm run prepare` once for the git hooks (ADR 0003
 - Plain CSS in `src/styles/app.css` with the theme tokens `--paper`, `--ink`, `--mid`, `--soft`, `--veil`; light is the default theme.
 - SVG only through JSX; never `innerHTML` or `dangerouslySetInnerHTML`.
 - No CSS transitions, fades or running clocks (e-ink). A tap only changes the piles involved (ADR 0005).
+- In a row of buttons the main action (`className="pri"`) is always on the right.
+- Dropdowns use `Dropdown` (`src/features/dialogs/dropdown.component.tsx`), never the native `<select>`, whose list cannot be styled.
 - No information by colour: red suits are outlined, black suits solid.
 
 ## File naming

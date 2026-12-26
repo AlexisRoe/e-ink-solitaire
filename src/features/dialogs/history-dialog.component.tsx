@@ -3,7 +3,7 @@ import { GAME_MODES, MODE_NAMES } from "@/engine/options.constants";
 import type { GameMode } from "@/engine/options.types";
 import type { HistoryEntry } from "@/stores/history.store";
 import { historyStats } from "@/stores/history-stats.utils";
-import { INK } from "@/styles/theme.constants";
+import { Dropdown, type DropdownOption } from "./dropdown.component";
 import { formatDate, formatDuration, setupText } from "./game-text.utils";
 import { Modal } from "./modal.component";
 
@@ -14,7 +14,7 @@ const NO_VALUE = "–";
 const ALL = "all";
 
 /** Choices of the filter. */
-const FILTER_OPTIONS: readonly { value: GameMode | typeof ALL; label: string }[] = [
+const FILTER_OPTIONS: readonly DropdownOption<GameMode | typeof ALL>[] = [
   { value: ALL, label: "All games" },
   ...GAME_MODES.map((mode) => ({ value: mode, label: MODE_NAMES[mode] })),
 ];
@@ -54,26 +54,16 @@ export function HistoryDialog({ entries, onAskClear, onClose }: HistoryDialogPro
   }
 
   return (
-    <Modal title="History" onClose={onClose} wide list tall>
-      <label>
-        Show
-        <span className="select">
-          {" "}
-          <select
-            value={filter}
-            onChange={(event) => setFilter(event.target.value as GameMode | typeof ALL)}
-          >
-            {FILTER_OPTIONS.map(({ value, label }) => (
-              <option key={value} value={value}>
-                {label}
-              </option>
-            ))}
-          </select>
-          <svg className="select-arrow" viewBox="0 0 16 10" aria-hidden="true">
-            <path d="M2,2l6,6l6,-6" fill="none" stroke={INK} strokeWidth="2.5" />
-          </svg>
-        </span>
-      </label>
+    <Modal
+      title="History"
+      onClose={onClose}
+      wide
+      list
+      tall
+      corner={
+        <Dropdown label="Show" options={FILTER_OPTIONS} value={filter} onChange={setFilter} />
+      }
+    >
       <dl className="result spread" data-testid="stats">
         {figures.map(([label, value]) => (
           <div key={label}>
@@ -123,11 +113,11 @@ export function HistoryDialog({ entries, onAskClear, onClose }: HistoryDialogPro
         )}
       </div>
       <div className="row">
-        <button type="button" className="pri" onClick={onClose}>
-          Close
-        </button>
         <button type="button" disabled={entries.length === 0} onClick={onAskClear}>
           Clear history
+        </button>
+        <button type="button" className="pri" onClick={onClose}>
+          Close
         </button>
       </div>
     </Modal>

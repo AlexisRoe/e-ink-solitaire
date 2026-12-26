@@ -225,6 +225,9 @@ export function SettingsDialog({
     <Modal title="Settings" onClose={onClose} wide list>
       <Tabs label="Settings groups" tabs={tabs} initialId={mode ?? undefined} />
       <div className="row">
+        <button type="button" onClick={onClose}>
+          Cancel
+        </button>
         <button
           type="button"
           className="pri"
@@ -232,9 +235,6 @@ export function SettingsDialog({
           onClick={() => onSave({ ...form, nextDeal: dealNumber })}
         >
           Save
-        </button>
-        <button type="button" onClick={onClose}>
-          Cancel
         </button>
       </div>
     </Modal>

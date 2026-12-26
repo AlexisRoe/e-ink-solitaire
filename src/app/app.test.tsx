@@ -207,7 +207,8 @@ describe("history", () => {
     await click("History");
     expect(dialog().getByRole("cell", { name: "ALEX" })).toBeInTheDocument();
     expect(screen.getByTestId("stats")).toHaveTextContent("Played1Won0 (0 %)");
-    await userEvent.selectOptions(screen.getByRole("combobox", { name: "Show" }), "FreeCell");
+    await userEvent.click(screen.getByRole("combobox", { name: "Show" }));
+    await userEvent.click(screen.getByRole("option", { name: "FreeCell" }));
     expect(dialog().getByText("No games of FreeCell yet")).toBeInTheDocument();
 
     await click("Clear history", dialog());

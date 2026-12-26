@@ -8,6 +8,8 @@ interface ModalProps {
   onClose: () => void;
   /** Dialog content. */
   children: ReactNode;
+  /** Control in the top right corner, next to the heading. */
+  corner?: ReactNode;
   /** Use the wide box, e.g. for a row of tabs. */
   wide?: boolean;
   /** Keep everything but the `.scroll` area in place, e.g. for a long list. */
@@ -25,6 +27,7 @@ export function Modal({
   title,
   onClose,
   children,
+  corner,
   wide = false,
   list = false,
   tall = false,
@@ -61,7 +64,14 @@ export function Modal({
         tabIndex={-1}
         ref={boxRef}
       >
-        <h2 id="dlg-title">{title}</h2>
+        {corner ? (
+          <div className="head">
+            <h2 id="dlg-title">{title}</h2>
+            {corner}
+          </div>
+        ) : (
+          <h2 id="dlg-title">{title}</h2>
+        )}
         {children}
       </div>
     </div>

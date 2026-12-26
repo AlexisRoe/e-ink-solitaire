@@ -70,7 +70,6 @@ button:disabled {
 }
 button:focus-visible,
 input:focus-visible,
-select:focus-visible,
 a:focus-visible {
   outline: 3px dashed var(--ink);
   outline-offset: 2px;
@@ -178,6 +177,49 @@ button.sm {
 .mark.target {
   border: 5px dashed var(--ink);
 }
+/* Dropdown in the look of the app; the list lies above the dialog content. */
+.dropdown {
+  position: relative;
+  width: 220px;
+}
+.dropdown button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 48px;
+  padding: 6px 16px;
+  text-align: left;
+}
+.dropdown [role="combobox"]:active {
+  background: var(--paper);
+  color: var(--ink);
+}
+.dropdown svg {
+  width: 16px;
+  height: 10px;
+}
+.options {
+  position: absolute;
+  z-index: 1;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  background: var(--paper);
+  overflow: hidden;
+}
+.options button {
+  border: 0;
+  border-radius: 0;
+}
+.options button + button {
+  border-top: 2px solid var(--ink);
+}
+.options .highlighted {
+  background: var(--ink);
+  color: var(--paper);
+}
 .start {
   display: flex;
   flex-direction: column;
@@ -281,6 +323,16 @@ button.sm {
   font-size: 26px;
   line-height: 1.1;
 }
+/* Heading with a control in the top right corner. */
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+.box .head h2 {
+  margin: 0;
+}
 .box h3 {
   margin: 18px 0 6px;
   font-size: 18px;
@@ -305,7 +357,6 @@ button.sm {
   margin: 8px 0;
   font-size: 16px;
 }
-.box select,
 .box input[type="text"] {
   font: inherit;
   font-size: 16px;
@@ -557,23 +608,4 @@ td small {
 }
 .box.centered .row {
   margin-top: 28px;
-}
-/* Dropdown with its own arrow, because the one of the browser sticks to the edge. */
-.select {
-  position: relative;
-  display: inline-flex;
-}
-.box .select select {
-  appearance: none;
-  min-height: 46px;
-  padding: 8px 46px 8px 14px;
-}
-.select-arrow {
-  position: absolute;
-  right: 16px;
-  top: 50%;
-  width: 16px;
-  height: 10px;
-  transform: translateY(-50%);
-  pointer-events: none;
 }

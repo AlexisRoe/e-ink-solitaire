@@ -80,11 +80,11 @@ export function GameOverDialog({
         <small>up to {NAME_MAX_LENGTH} characters</small>
       </label>
       <div className="row">
-        <button type="button" className="pri" onClick={finish}>
-          Save
-        </button>
         <button type="button" onClick={() => onAgain(name.trim())}>
           Save and play again
+        </button>
+        <button type="button" className="pri" onClick={finish}>
+          Save
         </button>
       </div>
     </Modal>
