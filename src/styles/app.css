@@ -481,7 +481,6 @@ table {
   border-collapse: collapse;
   width: 100%;
   font-size: 17px;
-  font-weight: 700;
 }
 th,
 td {
@@ -515,12 +514,16 @@ th.n {
   grid-auto-flow: column;
   grid-auto-columns: 1fr;
 }
-/* The font has no medium weight; a thin outline makes the small text stronger. */
+/* The font has no medium weight; a thin outline makes the regular one stronger. */
+td {
+  -webkit-text-stroke: 0.35px var(--ink);
+}
 td small {
   display: block;
   font-size: 15px;
-  font-weight: 400;
-  -webkit-text-stroke: 0.35px var(--ink);
+}
+td b {
+  -webkit-text-stroke: 0;
 }
 /* Header and footer stay in place; only the .scroll area scrolls. */
 .box.list {
