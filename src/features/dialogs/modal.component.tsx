@@ -12,7 +12,7 @@ interface ModalProps {
   wide?: boolean;
   /** Keep everything but the `.scroll` area in place, e.g. for a long list. */
   list?: boolean;
-  /** Always use the full height, so the box never resizes with its content. */
+  /** Fixed height, so the box never resizes with its content. */
   tall?: boolean;
   /** Centre the content, e.g. for the result of a game. */
   centered?: boolean;

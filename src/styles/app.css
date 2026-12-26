@@ -494,8 +494,15 @@ td small {
   border-bottom: 0;
   box-shadow: inset 0 -3px 0 var(--ink);
 }
+/* On a low screen the list keeps room for a few rows. */
 .box.tall {
-  height: min(92dvh, 100%);
+  height: max(69dvh, min(480px, 100%));
+}
+.box.tall .result {
+  padding: 10px 0;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  text-align: center;
 }
 .box.tall > .scroll {
   flex: 1;
