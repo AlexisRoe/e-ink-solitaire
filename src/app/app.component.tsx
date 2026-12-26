@@ -1,0 +1,62 @@
+import { useCallback, useState } from "react";
+import { CardBackSymbol } from "@/features/cards/card-back.component";
+import type { DialogState } from "@/features/dialogs/dialog.types";
+import { StartScreen } from "@/features/start/start-screen.component";
+import { GameBar } from "@/features/table/game-bar.component";
+import { Table } from "@/features/table/table.component";
+import { usePlayClock } from "@/hooks/play-clock.hook";
+import { usePwaAutoUpdate } from "@/hooks/pwa-update.hook";
+import { useThemeEffect } from "@/hooks/theme.hook";
+import { shownScore, useGameStore } from "@/stores/game.store";
+import { useSettingsStore } from "@/stores/settings.store";
+import { AppDialogs } from "./app-dialogs.component";
+import { useTableTap } from "./table-tap.hook";
+
+/** The open game, or the choice of a game when none is open, plus dialogs. */
+export function App() {
+  usePwaAutoUpdate();
+  usePlayClock();
+  const { game, table, selection, start, undo } = useGameStore();
+  const settings = useSettingsStore();
+  const [dialog, setDialog] = useState<DialogState | null>(null);
+  const openMenu = useCallback(() => setDialog({ kind: "menu" }), []);
+  const onTap = useTableTap();
+
+  useThemeEffect(settings.theme);
+
+  return (
+    <>
+      <CardBackSymbol back={settings.cardBack} />
+      {game && table ? (
+        <main className="app">
+          <GameBar
+            mode={game.setup.mode}
+            dealNumber={game.dealNumber}
+            moves={table.moves}
+            score={shownScore(game, table)}
+            undoEnabled={settings.undo}
+            canUndo={game.status === "playing" && game.actions.length > 0}
+            onUndo={undo}
+            onMenu={openMenu}
+          />
+          <Table
+            setup={game.setup}
+            table={table}
+            selection={selection}
+            showTargets={settings.hints}
+            onTap={onTap}
+          />
+        </main>
+      ) : (
+        <StartScreen
+          options={settings.options}
+          onPlay={start}
+          onRules={(mode) => setDialog({ kind: "rules", mode })}
+          onSettings={(mode) => setDialog({ kind: "settings", mode })}
+          onHistory={() => setDialog({ kind: "history" })}
+        />
+      )}
+      <AppDialogs dialog={dialog} setDialog={setDialog} />
+    </>
+  );
+}
