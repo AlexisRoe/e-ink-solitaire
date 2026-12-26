@@ -73,6 +73,7 @@ const scenes = [
   scene("start"),
   scene("classic", play("classic", 40)),
   scene("spider", play("spider", 90)),
+  scene("hint", play("classic", 40), [{ click: "Hint" }]),
   scene("freecell", play("freecell", 12), [selectWithTargets]),
   scene("classic-dark", {
     ...play("classic", 60),

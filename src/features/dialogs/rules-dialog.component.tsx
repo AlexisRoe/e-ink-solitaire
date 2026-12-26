@@ -104,7 +104,8 @@ export function RulesDialog({ mode, onClose }: RulesDialogProps) {
           Tap a card to select it, together with the cards on top of it. Dashed frames show where it
           can go; tap one of them to move.{" "}
           {mode !== "spider" && "Tap a selected single card again to send it to its foundation. "}
-          Undo takes back one move after the other, including its points.
+          Hint marks one card you could move, by inverting it. Undo takes back one move after the
+          other, including its points.
         </p>
       </div>
       <div className="row">

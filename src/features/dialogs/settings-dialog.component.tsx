@@ -71,6 +71,7 @@ export function SettingsDialog({
     options: settings.options,
     undo: settings.undo,
     autoMove: settings.autoMove,
+    hintButton: settings.hintButton,
     hints: settings.hints,
     cardBack: settings.cardBack,
     theme: settings.theme,
@@ -181,6 +182,11 @@ export function SettingsDialog({
       title: "Gameplay",
       content: (
         <>
+          <Checkbox
+            label="Show the hint button"
+            checked={form.hintButton}
+            onChange={(hintButton) => edit({ hintButton })}
+          />
           <Checkbox
             label="Show where the selected cards can go"
             checked={form.hints}

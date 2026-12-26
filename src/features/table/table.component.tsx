@@ -19,6 +19,8 @@ interface TableProps {
   table: TableState;
   /** Picked up cards, or null. */
   selection: Selection | null;
+  /** Cards the hint points at, or null. */
+  hint: Selection | null;
   /** Outline the piles the picked up cards can go to. */
   showTargets: boolean;
   /** Tap handler with a stable identity. */
@@ -47,7 +49,7 @@ function pileNote(setup: GameSetup, table: TableState, id: PileId): string {
 }
 
 /** The card table, fitted to the space it gets. */
-export function Table({ setup, table, selection, showTargets, onTap }: TableProps) {
+export function Table({ setup, table, selection, hint, showTargets, onTap }: TableProps) {
   const { ref, size } = useTableSize();
   const layout = useMemo(
     () => tableLayout(setup, size.width, size.height),
@@ -71,6 +73,7 @@ export function Table({ setup, table, selection, showTargets, onTap }: TableProp
           layout={layout}
           openWaste={setup.mode === "classic" ? setup.options.draw : 1}
           selectedIndex={selectedIndex(table, selection, place.id)}
+          hintCount={hint?.pile === place.id ? hint.count : 0}
           isTarget={targets.includes(place.id)}
           note={pileNote(setup, table, place.id)}
           onTap={onTap}

@@ -113,6 +113,8 @@ button.sm {
   min-height: 44px;
 }
 .table {
+  /* The hint inverts what is behind it, also on an empty place. */
+  background: var(--paper);
   flex: 1;
   position: relative;
   min-height: 0;
@@ -173,6 +175,12 @@ button.sm {
 }
 .mark.selected {
   border: 6px solid var(--ink);
+}
+/* Inverts the card, so nothing on it is covered. */
+.mark.hint {
+  border-radius: 12px;
+  background: #fff;
+  mix-blend-mode: difference;
 }
 .mark.target {
   border: 5px dashed var(--ink);

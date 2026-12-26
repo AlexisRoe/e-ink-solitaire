@@ -21,6 +21,8 @@ export interface SettingsData {
   undo: boolean;
   /** Move cards to the foundations by themselves once they are not needed any more. */
   autoMove: boolean;
+  /** Show the hint button. */
+  hintButton: boolean;
   /** Outline the piles the selected cards can go to. */
   hints: boolean;
   /** Pattern on the back of the cards. */
@@ -37,6 +39,7 @@ export const DEFAULT_SETTINGS: Readonly<SettingsData> = {
   nextDeal: null,
   undo: true,
   autoMove: true,
+  hintButton: true,
   hints: true,
   cardBack: "lattice",
   theme: "light",
@@ -68,7 +71,7 @@ function sanitizeOptions(value: unknown): OptionsByMode {
 export function sanitizeSettings(value: unknown): SettingsData {
   const stored = isObject(value) ? value : {};
   /** The stored flag `key` if it is a boolean, else its default. */
-  const flag = (key: "undo" | "autoMove" | "hints") => {
+  const flag = (key: "undo" | "autoMove" | "hintButton" | "hints") => {
     const storedFlag = stored[key];
 
     return typeof storedFlag === "boolean" ? storedFlag : DEFAULT_SETTINGS[key];
@@ -79,6 +82,7 @@ export function sanitizeSettings(value: unknown): SettingsData {
     nextDeal: isInt(stored.nextDeal, 1, MAX_DEAL_NUMBER) ? stored.nextDeal : null,
     undo: flag("undo"),
     autoMove: flag("autoMove"),
+    hintButton: flag("hintButton"),
     hints: flag("hints"),
     cardBack: isOneOf(stored.cardBack, CARD_BACKS) ? stored.cardBack : DEFAULT_SETTINGS.cardBack,
     theme: stored.theme === "dark" ? "dark" : "light",

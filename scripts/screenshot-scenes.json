@@ -1156,6 +1156,343 @@
     "steps": []
   },
   {
+    "name": "hint",
+    "width": 1280,
+    "height": 800,
+    "storage": {
+      "solitaire_settings_v1": {
+        "lastName": "ALEX"
+      },
+      "solitaire_history_v1": [
+        {
+          "n": 1,
+          "name": "ALEX",
+          "setup": {
+            "mode": "classic",
+            "options": {
+              "draw": 1,
+              "passes": 0,
+              "scoring": true
+            }
+          },
+          "dealNumber": null,
+          "won": false,
+          "score": 85,
+          "moves": 61,
+          "playedMs": 360000,
+          "end": 1798081200000
+        },
+        {
+          "n": 2,
+          "name": "ALEX",
+          "setup": {
+            "mode": "classic",
+            "options": {
+              "draw": 1,
+              "passes": 0,
+              "scoring": true
+            }
+          },
+          "dealNumber": null,
+          "won": true,
+          "score": 640,
+          "moves": 121,
+          "playedMs": 547000,
+          "end": 1798113600000
+        },
+        {
+          "n": 3,
+          "name": "MIA",
+          "setup": {
+            "mode": "freecell",
+            "options": {
+              "cells": 4
+            }
+          },
+          "dealNumber": 4359,
+          "won": true,
+          "score": null,
+          "moves": 97,
+          "playedMs": 854000,
+          "end": 1798146000000
+        },
+        {
+          "n": 4,
+          "name": "ALEX",
+          "setup": {
+            "mode": "spider",
+            "options": {
+              "suits": 1,
+              "dealOnEmpty": false
+            }
+          },
+          "dealNumber": null,
+          "won": true,
+          "score": 1068,
+          "moves": 232,
+          "playedMs": 1281000,
+          "end": 1798178400000
+        },
+        {
+          "n": 5,
+          "name": "MIA",
+          "setup": {
+            "mode": "spider",
+            "options": {
+              "suits": 1,
+              "dealOnEmpty": false
+            }
+          },
+          "dealNumber": null,
+          "won": false,
+          "score": 471,
+          "moves": 29,
+          "playedMs": 268000,
+          "end": 1798210800000
+        },
+        {
+          "n": 6,
+          "name": "MIA",
+          "setup": {
+            "mode": "classic",
+            "options": {
+              "draw": 1,
+              "passes": 0,
+              "scoring": true
+            }
+          },
+          "dealNumber": null,
+          "won": true,
+          "score": 705,
+          "moves": 108,
+          "playedMs": 455000,
+          "end": 1798243200000
+        },
+        {
+          "n": 7,
+          "name": "ALEX",
+          "setup": {
+            "mode": "freecell",
+            "options": {
+              "cells": 4
+            }
+          },
+          "dealNumber": 11843,
+          "won": true,
+          "score": null,
+          "moves": 84,
+          "playedMs": 702000,
+          "end": 1798275600000
+        }
+      ],
+      "solitaire_game_v1": {
+        "setup": {
+          "mode": "classic",
+          "options": {
+            "draw": 1,
+            "passes": 0,
+            "scoring": true
+          }
+        },
+        "deck": [
+          8, 0, 9, 3, 33, 22, 1, 43, 51, 4, 24, 31, 13, 5, 34, 23, 35, 44, 38, 10, 19, 26, 20, 28,
+          47, 14, 18, 25, 50, 17, 46, 11, 48, 7, 41, 30, 21, 2, 29, 42, 32, 6, 49, 16, 40, 12, 39,
+          27, 36, 37, 45, 15
+        ],
+        "dealNumber": null,
+        "actions": [
+          {
+            "type": "move",
+            "from": "t4",
+            "count": 1,
+            "to": "t1"
+          },
+          {
+            "type": "move",
+            "from": "t4",
+            "count": 1,
+            "to": "t5"
+          },
+          {
+            "type": "move",
+            "from": "t4",
+            "count": 1,
+            "to": "f0",
+            "auto": true
+          },
+          {
+            "type": "move",
+            "from": "t3",
+            "count": 1,
+            "to": "t4"
+          },
+          {
+            "type": "stock"
+          },
+          {
+            "type": "stock"
+          },
+          {
+            "type": "stock"
+          },
+          {
+            "type": "move",
+            "from": "waste",
+            "count": 1,
+            "to": "t1"
+          },
+          {
+            "type": "move",
+            "from": "t5",
+            "count": 2,
+            "to": "t1"
+          },
+          {
+            "type": "move",
+            "from": "t2",
+            "count": 1,
+            "to": "t5"
+          },
+          {
+            "type": "move",
+            "from": "t2",
+            "count": 1,
+            "to": "t0"
+          },
+          {
+            "type": "move",
+            "from": "t0",
+            "count": 2,
+            "to": "t5"
+          },
+          {
+            "type": "move",
+            "from": "t3",
+            "count": 1,
+            "to": "t0"
+          },
+          {
+            "type": "move",
+            "from": "waste",
+            "count": 1,
+            "to": "t1"
+          },
+          {
+            "type": "move",
+            "from": "t2",
+            "count": 1,
+            "to": "t1"
+          },
+          {
+            "type": "move",
+            "from": "t6",
+            "count": 1,
+            "to": "t2"
+          },
+          {
+            "type": "move",
+            "from": "waste",
+            "count": 1,
+            "to": "t2"
+          },
+          {
+            "type": "stock"
+          },
+          {
+            "type": "stock"
+          },
+          {
+            "type": "stock"
+          },
+          {
+            "type": "stock"
+          },
+          {
+            "type": "stock"
+          },
+          {
+            "type": "stock"
+          },
+          {
+            "type": "stock"
+          },
+          {
+            "type": "stock"
+          },
+          {
+            "type": "stock"
+          },
+          {
+            "type": "stock"
+          },
+          {
+            "type": "stock"
+          },
+          {
+            "type": "move",
+            "from": "waste",
+            "count": 1,
+            "to": "t5"
+          },
+          {
+            "type": "move",
+            "from": "t6",
+            "count": 1,
+            "to": "t5"
+          },
+          {
+            "type": "move",
+            "from": "t6",
+            "count": 1,
+            "to": "f0",
+            "auto": true
+          },
+          {
+            "type": "move",
+            "from": "t3",
+            "count": 1,
+            "to": "t5"
+          },
+          {
+            "type": "stock"
+          },
+          {
+            "type": "stock"
+          },
+          {
+            "type": "stock"
+          },
+          {
+            "type": "stock"
+          },
+          {
+            "type": "stock"
+          },
+          {
+            "type": "move",
+            "from": "waste",
+            "count": 1,
+            "to": "f1"
+          },
+          {
+            "type": "stock"
+          },
+          {
+            "type": "stock"
+          }
+        ],
+        "playedMs": 312000,
+        "status": "playing",
+        "entry": null
+      }
+    },
+    "steps": [
+      {
+        "click": "Hint"
+      }
+    ]
+  },
+  {
     "name": "freecell",
     "width": 1280,
     "height": 800,

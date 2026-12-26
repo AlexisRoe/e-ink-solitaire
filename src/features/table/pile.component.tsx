@@ -16,6 +16,8 @@ interface PileViewProps {
   openWaste: number;
   /** Position of the lowest picked up card, or null. */
   selectedIndex: number | null;
+  /** Number of cards from the top the hint points at, or 0. */
+  hintCount: number;
   /** The picked up cards can go here. */
   isTarget: boolean;
   /** Text on the empty place, or on the stock. */
@@ -36,6 +38,7 @@ export function PileView({
   layout,
   openWaste,
   selectedIndex,
+  hintCount,
   isTarget,
   note,
   onTap,
@@ -44,6 +47,11 @@ export function PileView({
   const { cardWidth: width, cardHeight: height } = layout;
   const placed = placeCards(id, pile, layout, openWaste);
   const top = placed.at(-1);
+  // An empty stock can be hinted at too: tapping it turns the waste over.
+  const firstHinted = placed.find((card) => card.index === pile.cards.length - hintCount) ?? {
+    x: 0,
+    y: 0,
+  };
   const firstSelected = placed.find((card) => card.index === selectedIndex);
 
   return (
@@ -93,6 +101,17 @@ export function PileView({
             top: firstSelected.y,
             width,
             height: top.y - firstSelected.y + height,
+          }}
+        />
+      )}
+      {hintCount > 0 && (
+        <span
+          className="mark hint"
+          style={{
+            left: firstHinted.x,
+            top: firstHinted.y,
+            width,
+            height: (top?.y ?? 0) - firstHinted.y + height,
           }}
         />
       )}

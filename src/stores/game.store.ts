@@ -10,6 +10,7 @@ import {
   rulesFor,
   withoutLastTurn,
 } from "@/engine/game.utils";
+import { findHint, type HintResult } from "@/engine/hint/hint.utils";
 import type { GameMode } from "@/engine/options.types";
 import type { Action, PileId, TableState } from "@/engine/table.types";
 import { cardsOf } from "@/engine/table.utils";
@@ -47,6 +48,10 @@ interface OpenGame {
 export interface GameState extends OpenGame {
   /** Picked up cards, or null. */
   selection: Selection | null;
+  /** Cards the hint points at, or null. */
+  hint: Selection | null;
+  /** Points at one card to move, and tells whether there was one. Nothing is moved. */
+  showHint: () => HintResult["type"] | null;
   /** Reads the open game from storage. */
   load: () => void;
   /** Deals a new game of `mode` with the current settings. */
@@ -70,7 +75,7 @@ export interface GameState extends OpenGame {
 }
 
 /** No open game. */
-const NO_GAME: OpenGame & { selection: null } = { game: null, table: null, selection: null };
+const NO_GAME: OpenGame = { game: null, table: null };
 
 /** Game states that can be stored. */
 const STATUSES: readonly GameStatus[] = ["playing", "won", "given-up"];
@@ -123,15 +128,28 @@ export function shownScore(game: Game, table: TableState): number | null {
   return hasScore ? table.score : null;
 }
 
+/** True when both actions move the same cards to the same pile, or both use the stock. */
+function isSameAction(action: Action, other: Action | undefined): boolean {
+  if (action.type === "stock" || other?.type !== "move") return action.type === other?.type;
+
+  return action.from === other.from && action.count === other.count && action.to === other.to;
+}
+
 /** The open game, persisted after every change. */
 export const useGameStore = create<GameState>()((set, get) => {
   /** Time of the last counted moment, or null while the clock is stopped. */
   let countedUntil: number | null = Date.now();
 
+  /**
+   * Rest of the moves the last hint is part of. While the player follows them, the next
+   * hint continues there, so hints never go back and forth.
+   */
+  let plan: readonly Action[] = [];
+
   /** Persists and shows a changed game. */
   const save = (game: Game | null, table: TableState | null) => {
     writeJson(GAME_STORAGE_KEY, game);
-    set({ game, table, selection: null });
+    set({ game, table, selection: null, hint: null });
   };
 
   /** Playing time including the time since the last action; long pauses are capped. */
@@ -161,7 +179,36 @@ export const useGameStore = create<GameState>()((set, get) => {
   return {
     ...loadGame(),
     selection: null,
-    load: () => set({ ...loadGame(), selection: null }),
+    hint: null,
+    load: () => {
+      plan = [];
+      set({ ...loadGame(), selection: null, hint: null });
+    },
+    showHint: () => {
+      const { game, table } = get();
+
+      if (!game || !table || game.status !== "playing") return null;
+
+      if (!plan[0] || !rulesFor(game.setup).apply(table, plan[0])) {
+        const result = findHint(game.setup, table);
+
+        if (result.type !== "plan") return result.type;
+
+        plan = result.plan;
+      }
+
+      const next = plan[0];
+
+      if (!next) return null;
+
+      const hint: Selection =
+        next.type === "stock"
+          ? { pile: "stock", count: 1 }
+          : { pile: next.from, count: next.count };
+      set({ hint, selection: null });
+
+      return "plan";
+    },
     start: (mode) => {
       const settings = useSettingsStore.getState();
       const setup = setupFor(mode, settings.options);
@@ -169,6 +216,7 @@ export const useGameStore = create<GameState>()((set, get) => {
 
       if (mode === "freecell") settings.save({ nextDeal: null });
 
+      plan = [];
       countedUntil = Date.now();
       save(
         { setup, deck, dealNumber, actions: [], playedMs: 0, status: "playing", entry: null },
@@ -181,9 +229,9 @@ export const useGameStore = create<GameState>()((set, get) => {
       if (!game || !table || game.status !== "playing") return;
 
       const count = pickCount(rulesFor(game.setup), table, pile, index);
-      set({ selection: count > 0 ? { pile, count } : null });
+      set({ selection: count > 0 ? { pile, count } : null, hint: null });
     },
-    deselect: () => set({ selection: null }),
+    deselect: () => set({ selection: null, hint: null }),
     act: (action) => {
       const { game, table } = get();
 
@@ -193,6 +241,8 @@ export const useGameStore = create<GameState>()((set, get) => {
       const played = play(rules, table, action, useSettingsStore.getState().autoMove);
 
       if (!played) return false;
+
+      plan = isSameAction(action, plan[0]) ? plan.slice(1) : [];
 
       const next: Game = {
         ...game,
@@ -210,6 +260,7 @@ export const useGameStore = create<GameState>()((set, get) => {
 
       if (game?.status !== "playing" || !useSettingsStore.getState().undo) return;
 
+      plan = [];
       const actions = withoutLastTurn(game.actions);
       const table = replay(rulesFor(game.setup), game.deck, actions);
       save({ ...game, actions, playedMs: countTime(game) }, table);

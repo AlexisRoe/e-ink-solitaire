@@ -9,6 +9,7 @@ First release. Release document: [docs/releases/v1.0.0.md](docs/releases/v1.0.0.
 ### Added
 - **Three games:** Classic Solitaire, Spider and FreeCell, each with its rules explained and its own rule settings.
 - **Tap to play:** tap a card, then one of the outlined places it can go. Undo back to the first move.
+- **Hint** button that marks one card to move, and tells you when nothing is left to do.
 - **Resume:** the app opens with the open game exactly as you left it, or with the choice of games.
 - **History** with name, game, result, score, moves and time, plus statistics per game.
 - **Six card backs**, light and dark theme.

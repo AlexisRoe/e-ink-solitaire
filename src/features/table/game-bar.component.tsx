@@ -12,10 +12,14 @@ interface GameBarProps {
   moves: number;
   /** Score, or null for a game without points. */
   score: number | null;
+  /** Show the hint button. */
+  hintEnabled: boolean;
   /** Show the undo button. */
   undoEnabled: boolean;
   /** There is a move to take back. */
   canUndo: boolean;
+  /** Points at a card to move. */
+  onHint: () => void;
   /** Takes the last move back. */
   onUndo: () => void;
   /** Opens the menu. */
@@ -28,8 +32,10 @@ export const GameBar = memo(function GameBar({
   dealNumber,
   moves,
   score,
+  hintEnabled,
   undoEnabled,
   canUndo,
+  onHint,
   onUndo,
   onMenu,
 }: GameBarProps) {
@@ -46,6 +52,11 @@ export const GameBar = memo(function GameBar({
         </span>
       )}
       <div className="btns">
+        {hintEnabled && (
+          <button type="button" onClick={onHint}>
+            Hint
+          </button>
+        )}
         {undoEnabled && (
           <button type="button" disabled={!canUndo} onClick={onUndo}>
             Undo

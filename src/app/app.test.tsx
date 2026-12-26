@@ -111,6 +111,57 @@ describe("playing", () => {
   });
 });
 
+describe("hint", () => {
+  it("marks one card without moving anything, until something is tapped", async () => {
+    openGame(gameAfter("classic", 20));
+    const { container } = render(<App />);
+    const { table, game } = useGameStore.getState();
+    const buttons = within(screen.getByRole("banner")).getAllByRole("button");
+    expect(buttons.map((button) => button.textContent)).toEqual(["Hint", "Undo", "Menu"]);
+    await click("Hint");
+    await click("Hint");
+
+    expect(container.querySelectorAll(".mark.hint")).toHaveLength(1);
+    expect(container.querySelectorAll(".mark.selected, .mark.target")).toHaveLength(0);
+    expect(useGameStore.getState().table).toBe(table);
+    expect(useGameStore.getState().game).toBe(game);
+    await click(/^Stock/);
+    expect(container.querySelectorAll(".mark.hint")).toHaveLength(0);
+  });
+
+  it.each([
+    ["lost", "Sorry, nothing left to do"],
+    ["unknown", "Sorry, no hint found"],
+  ] as const)("asks what to do when the search says %s", async (found, title) => {
+    openGame(gameAfter("classic", 20));
+    const original = useGameStore.getState().showHint;
+    useGameStore.setState({ showHint: () => found });
+    render(<App />);
+    await click("Hint");
+    expect(screen.getByRole("dialog", { name: title })).toBeInTheDocument();
+    await click("Look for myself", dialog());
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(useGameStore.getState().game?.status).toBe("playing");
+
+    await click("Hint");
+    await click("Give up", dialog());
+    expect(screen.getByRole("dialog", { name: "Game given up" })).toBeInTheDocument();
+    useGameStore.setState({ showHint: original });
+  });
+
+  it("can be switched off in the settings", async () => {
+    openGame(gameAfter("classic", 20));
+    render(<App />);
+    await click("Menu");
+    await click("Settings", dialog());
+    await userEvent.click(screen.getByRole("tab", { name: "Gameplay" }));
+    await userEvent.click(screen.getByRole("checkbox", { name: "Show the hint button" }));
+    await click("Save", dialog());
+
+    expect(screen.queryByRole("button", { name: "Hint" })).toBeNull();
+  });
+});
+
 describe("end of a game", () => {
   it("asks for a name of up to 5 characters after a win and remembers it", async () => {
     const { actions } = WON_GAMES.classic;

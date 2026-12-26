@@ -72,6 +72,24 @@ export function AppDialogs({ dialog, setDialog }: AppDialogsProps) {
           onCancel={close}
         />
       );
+    case "noHint":
+      return (
+        <ConfirmDialog
+          title={dialog.found === "lost" ? "Sorry, nothing left to do" : "Sorry, no hint found"}
+          text={
+            dialog.found === "lost"
+              ? "No move helps any more: this game cannot be won from here. Do you want to give up or look for yourself?"
+              : "I found no move that helps, but there may still be one. Do you want to give up or look for yourself?"
+          }
+          confirm="Give up"
+          cancel="Look for myself"
+          onConfirm={() => {
+            giveUp();
+            close();
+          }}
+          onCancel={close}
+        />
+      );
     case "rules":
       return <RulesDialog mode={dialog.mode} onClose={close} />;
     case "settings":

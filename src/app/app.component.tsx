@@ -16,10 +16,15 @@ import { useTableTap } from "./table-tap.hook";
 export function App() {
   usePwaAutoUpdate();
   usePlayClock();
-  const { game, table, selection, start, undo } = useGameStore();
+  const { game, table, selection, hint, start, undo, showHint } = useGameStore();
   const settings = useSettingsStore();
   const [dialog, setDialog] = useState<DialogState | null>(null);
   const openMenu = useCallback(() => setDialog({ kind: "menu" }), []);
+  const onHint = useCallback(() => {
+    const found = showHint();
+
+    if (found === "lost" || found === "unknown") setDialog({ kind: "noHint", found });
+  }, [showHint]);
   const onTap = useTableTap();
 
   useThemeEffect(settings.theme);
@@ -34,8 +39,10 @@ export function App() {
             dealNumber={game.dealNumber}
             moves={table.moves}
             score={shownScore(game, table)}
+            hintEnabled={settings.hintButton}
             undoEnabled={settings.undo}
             canUndo={game.status === "playing" && game.actions.length > 0}
+            onHint={onHint}
             onUndo={undo}
             onMenu={openMenu}
           />
@@ -43,6 +50,7 @@ export function App() {
             setup={game.setup}
             table={table}
             selection={selection}
+            hint={hint}
             showTargets={settings.hints}
             onTap={onTap}
           />

@@ -20,6 +20,7 @@ Classic Solitaire, Spider and FreeCell for e-ink tablets, in pure black and whit
 | **Spider** | Two decks with one, two or four suits. Dealing onto empty columns can be allowed. |
 | **FreeCell** | The numbered Windows deals 1 to 32000, random or chosen by number, with one to four free cells. |
 | **Moving** | Tap a card, then one of the dashed places it can go. Tap a selected single card again to send it to its foundation. |
+| **Hint** | Marks one card that helps by inverting it; you make the move. Says so when nothing can be done any more, with the choice to give up. Can be turned off. |
 | **Undo** | Back to the first move, including points. Can be turned off. |
 | **Automatic moves** | Cards nobody needs any more go to the foundations by themselves. Can be turned off. |
 | **Resume** | Close the app at any point and continue exactly where you stopped. Without an open game, the choice of games appears. |
@@ -33,9 +34,10 @@ Classic Solitaire, Spider and FreeCell for e-ink tablets, in pure black and whit
 | | |
 | --- | --- |
 | ![Choice of games](screenshots/start.png) **Choice of games** | ![Classic Solitaire](screenshots/classic.png) **Classic Solitaire** |
-| ![Spider](screenshots/spider.png) **Spider** | ![Dark theme](screenshots/classic-dark.png) **Dark theme** with another card back |
+| ![Spider](screenshots/spider.png) **Spider** | ![Hint](screenshots/hint.png) **Hint:** the inverted card is worth moving |
+| ![Dark theme](screenshots/classic-dark.png) **Dark theme** with another card back | ![Rules](screenshots/rules.png) **Rules** of each game |
 | ![End of a game](screenshots/game-over.png) **End of a game:** enter a name | ![History](screenshots/history.png) **History** with statistics |
-| ![Settings](screenshots/settings.png) **Settings:** card backs and theme | ![Rules](screenshots/rules.png) **Rules** of each game |
+| ![Settings](screenshots/settings.png) **Settings:** card backs and theme | |
 
 ## Security by Design
 
@@ -83,7 +85,7 @@ Coding conventions are in [CLAUDE.md](CLAUDE.md).
 
 ## Release and deployment
 
-- Changes go through pull requests into `main`. Every push to `main` is built and deployed to [solitaire.mnrv.cc](https://solitaire.mnrv.cc) by Cloudflare Workers Builds.
+- Changes go through pull requests into `main`, which can only be merged when the lint, test and security checks pass. Every push to `main` is built and deployed to [solitaire.mnrv.cc](https://solitaire.mnrv.cc) by Cloudflare Workers Builds.
 - **Release:** bump `package.json`, update [CHANGELOG.md](CHANGELOG.md), write `docs/releases/vX.Y.Z.md` and merge. Then tag the commit on `main`:
 
   ```sh
