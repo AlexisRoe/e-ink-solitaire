@@ -3,6 +3,7 @@ import { GAME_MODES, MODE_NAMES } from "@/engine/options.constants";
 import type { GameMode } from "@/engine/options.types";
 import type { HistoryEntry } from "@/stores/history.store";
 import { historyStats } from "@/stores/history-stats.utils";
+import { INK } from "@/styles/theme.constants";
 import { formatDate, formatDuration, setupText } from "./game-text.utils";
 import { Modal } from "./modal.component";
 
@@ -56,16 +57,22 @@ export function HistoryDialog({ entries, onAskClear, onClose }: HistoryDialogPro
     <Modal title="History" onClose={onClose} wide list tall>
       <label>
         Show
-        <select
-          value={filter}
-          onChange={(event) => setFilter(event.target.value as GameMode | typeof ALL)}
-        >
-          {FILTER_OPTIONS.map(({ value, label }) => (
-            <option key={value} value={value}>
-              {label}
-            </option>
-          ))}
-        </select>
+        <span className="select">
+          {" "}
+          <select
+            value={filter}
+            onChange={(event) => setFilter(event.target.value as GameMode | typeof ALL)}
+          >
+            {FILTER_OPTIONS.map(({ value, label }) => (
+              <option key={value} value={value}>
+                {label}
+              </option>
+            ))}
+          </select>
+          <svg className="select-arrow" viewBox="0 0 16 10" aria-hidden="true">
+            <path d="M2,2l6,6l6,-6" fill="none" stroke={INK} strokeWidth="2.5" />
+          </svg>
+        </span>
       </label>
       <dl className="result spread" data-testid="stats">
         {figures.map(([label, value]) => (

@@ -546,3 +546,22 @@ td small {
 .box.centered .row {
   margin-top: 28px;
 }
+/* Dropdown with its own arrow, because the one of the browser sticks to the edge. */
+.select {
+  position: relative;
+  display: inline-flex;
+}
+.box .select select {
+  appearance: none;
+  min-height: 46px;
+  padding: 8px 46px 8px 14px;
+}
+.select-arrow {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  width: 16px;
+  height: 10px;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
