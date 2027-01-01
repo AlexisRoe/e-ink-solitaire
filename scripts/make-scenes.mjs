@@ -82,7 +82,7 @@ const scenes = [
   scene("game-over", play("freecell", 25), [
     { click: "Menu" },
     { click: "Give up" },
-    { click: "Give up", within: ".dlg button" },
+    { click: "Give up", within: '[role="dialog"] button' },
   ]),
   scene("history", {}, [{ click: "History" }]),
   scene("settings", {}, [

@@ -1,3 +1,4 @@
+import { ModalProvider, Page } from "e-ink-ui-lib";
 import { useCallback, useState } from "react";
 import { CardBackSymbol } from "@/features/cards/card-back.component";
 import type { DialogState } from "@/features/dialogs/dialog.types";
@@ -30,10 +31,10 @@ export function App() {
   useThemeEffect(settings.theme);
 
   return (
-    <>
+    <ModalProvider>
       <CardBackSymbol back={settings.cardBack} />
       {game && table ? (
-        <main className="app">
+        <Page className="app">
           <GameBar
             mode={game.setup.mode}
             dealNumber={game.dealNumber}
@@ -46,15 +47,17 @@ export function App() {
             onUndo={undo}
             onMenu={openMenu}
           />
-          <Table
-            setup={game.setup}
-            table={table}
-            selection={selection}
-            hint={hint}
-            showTargets={settings.hints}
-            onTap={onTap}
-          />
-        </main>
+          <Page.Body>
+            <Table
+              setup={game.setup}
+              table={table}
+              selection={selection}
+              hint={hint}
+              showTargets={settings.hints}
+              onTap={onTap}
+            />
+          </Page.Body>
+        </Page>
       ) : (
         <StartScreen
           options={settings.options}
@@ -65,6 +68,6 @@ export function App() {
         />
       )}
       <AppDialogs dialog={dialog} setDialog={setDialog} />
-    </>
+    </ModalProvider>
   );
 }

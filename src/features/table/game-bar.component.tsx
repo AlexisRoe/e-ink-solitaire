@@ -1,3 +1,4 @@
+import { Button, Page, Text, Title } from "e-ink-ui-lib";
 import { memo } from "react";
 import { MODE_NAMES } from "@/engine/options.constants";
 import type { GameMode } from "@/engine/options.types";
@@ -40,32 +41,24 @@ export const GameBar = memo(function GameBar({
   onMenu,
 }: GameBarProps) {
   return (
-    <header className="bar">
-      <h1>{MODE_NAMES[mode]}</h1>
-      {dealNumber !== null && <span>Deal {dealNumber}</span>}
-      <span data-testid="moves">
+    <Page.Header className="bar">
+      <Title>{MODE_NAMES[mode]}</Title>
+      {dealNumber !== null && <Text as="span">Deal {dealNumber}</Text>}
+      <Text as="span" data-testid="moves">
         Moves <b>{moves}</b>
-      </span>
+      </Text>
       {score !== null && (
-        <span data-testid="score">
+        <Text as="span" data-testid="score">
           Score <b>{score}</b>
-        </span>
+        </Text>
       )}
-      <div className="btns">
-        {hintEnabled && (
-          <button type="button" onClick={onHint}>
-            Hint
-          </button>
-        )}
-        {undoEnabled && (
-          <button type="button" disabled={!canUndo} onClick={onUndo}>
-            Undo
-          </button>
-        )}
-        <button type="button" onClick={onMenu}>
-          Menu
-        </button>
-      </div>
-    </header>
+      {hintEnabled && <Button.Outlined onClick={onHint}>Hint</Button.Outlined>}
+      {undoEnabled && (
+        <Button.Outlined disabled={!canUndo} onClick={onUndo}>
+          Undo
+        </Button.Outlined>
+      )}
+      <Button.Outlined onClick={onMenu}>Menu</Button.Outlined>
+    </Page.Header>
   );
 });

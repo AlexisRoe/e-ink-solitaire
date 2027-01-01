@@ -1,7 +1,7 @@
+import { useStableCallback } from "e-ink-ui-lib";
 import { rulesFor } from "@/engine/game.utils";
 import type { TapHandler } from "@/features/table/card.component";
 import { decideTap } from "@/features/table/table-tap.utils";
-import { useStableCallback } from "@/hooks/stable-callback.hook";
 import { useGameStore } from "@/stores/game.store";
 
 /** Tap handler of the table with a stable identity, so unchanged cards are not drawn again. */

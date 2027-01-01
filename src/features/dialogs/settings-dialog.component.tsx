@@ -1,3 +1,4 @@
+import { Checkbox, Flex, Input, Tabs, Text } from "e-ink-ui-lib";
 import { useState } from "react";
 import { BUILD_INFO, type BuildInfo } from "@/config/build-info.config";
 import { MAX_DEAL_NUMBER } from "@/engine/freecell/windows-deal.utils";
@@ -13,9 +14,8 @@ import { CardBackArt } from "@/features/cards/card-back.component";
 import { CARD_BACK_NAMES, CARD_BACKS } from "@/features/cards/card-back.constants";
 import type { SettingsData, Theme } from "@/stores/settings.store";
 import { AboutInfo } from "./about-info.component";
-import { Checkbox, RadioGroup, type RadioOption } from "./form-fields.component";
 import { Modal } from "./modal.component";
-import { type Tab, Tabs } from "./tabs.component";
+import { RadioGroup, type RadioOption } from "./radio-group.component";
 
 /** Most digits of a deal number. */
 const DEAL_DIGITS = String(MAX_DEAL_NUMBER).length;
@@ -91,33 +91,32 @@ export function SettingsDialog({
       options: { ...current.options, [game]: { ...current.options[game], ...patch } },
     }));
 
-  const nextGameNote = <p className="hint">Applies from the next game.</p>;
+  const nextGameNote = <Text>Applies from the next game.</Text>;
 
-  const tabs: readonly Tab[] = [
+  const tabs = [
     {
       id: "classic",
       title: MODE_NAMES.classic,
       content: (
         <>
           <RadioGroup
-            name="classic-draw"
             legend="Cards turned at once"
             options={numberOptions(DRAW_CHOICES)}
             value={classic.draw}
             onChange={(draw) => editOptions("classic", { draw })}
           />
           <RadioGroup
-            name="classic-passes"
             legend="Passes through the stock"
             options={numberOptions(PASS_CHOICES, { 0: "Unlimited" })}
             value={classic.passes}
             onChange={(passes) => editOptions("classic", { passes })}
           />
           <Checkbox
-            label="Count points"
             checked={classic.scoring}
             onChange={(scoring) => editOptions("classic", { scoring })}
-          />
+          >
+            Count points
+          </Checkbox>
           {nextGameNote}
         </>
       ),
@@ -128,17 +127,17 @@ export function SettingsDialog({
       content: (
         <>
           <RadioGroup
-            name="spider-suits"
             legend="Suits"
             options={numberOptions(SUIT_CHOICES, { 1: "1 (easy)", 2: "2 (medium)", 4: "4 (hard)" })}
             value={spider.suits}
             onChange={(suits) => editOptions("spider", { suits })}
           />
           <Checkbox
-            label="Allow dealing a new row while a column is empty"
             checked={spider.dealOnEmpty}
             onChange={(dealOnEmpty) => editOptions("spider", { dealOnEmpty })}
-          />
+          >
+            Allow dealing a new row while a column is empty
+          </Checkbox>
           {nextGameNote}
         </>
       ),
@@ -149,30 +148,26 @@ export function SettingsDialog({
       content: (
         <>
           <RadioGroup
-            name="freecell-cells"
             legend="Free cells"
             options={numberOptions(CELL_CHOICES, { 4: "4 (standard)" })}
             value={freecell.cells}
             onChange={(cells) => editOptions("freecell", { cells })}
           />
-          <label>
+          <Input
+            inputMode="numeric"
+            maxLength={DEAL_DIGITS}
+            placeholder="random"
+            autoComplete="off"
+            useClear={false}
+            aria-invalid={!isDealValid}
+            value={dealText}
+            onChange={(text) => setDealText(text.replace(/\D/g, ""))}
+          >
             Deal number
-            <input
-              type="text"
-              className="deal"
-              inputMode="numeric"
-              maxLength={DEAL_DIGITS}
-              size={DEAL_DIGITS}
-              placeholder="random"
-              autoComplete="off"
-              aria-invalid={!isDealValid}
-              value={dealText}
-              onChange={(event) => setDealText(event.target.value.replace(/\D/g, ""))}
-            />
-            <small>
-              1 to {MAX_DEAL_NUMBER}, for one game; the same deals as in Windows. Empty: random.
-            </small>
-          </label>
+          </Input>
+          <Text>
+            1 to {MAX_DEAL_NUMBER}, for one game; the same deals as in Windows. Empty: random.
+          </Text>
           {nextGameNote}
         </>
       ),
@@ -182,22 +177,18 @@ export function SettingsDialog({
       title: "Gameplay",
       content: (
         <>
-          <Checkbox
-            label="Show the hint button"
-            checked={form.hintButton}
-            onChange={(hintButton) => edit({ hintButton })}
-          />
-          <Checkbox
-            label="Show where the selected cards can go"
-            checked={form.hints}
-            onChange={(hints) => edit({ hints })}
-          />
-          <Checkbox
-            label="Move cards to the foundations by themselves when they are no longer needed"
-            checked={form.autoMove}
-            onChange={(autoMove) => edit({ autoMove })}
-          />
-          <Checkbox label="Allow undo" checked={form.undo} onChange={(undo) => edit({ undo })} />
+          <Checkbox checked={form.hintButton} onChange={(hintButton) => edit({ hintButton })}>
+            Show the hint button
+          </Checkbox>
+          <Checkbox checked={form.hints} onChange={(hints) => edit({ hints })}>
+            Show where the selected cards can go
+          </Checkbox>
+          <Checkbox checked={form.autoMove} onChange={(autoMove) => edit({ autoMove })}>
+            Move cards to the foundations by themselves when they are no longer needed
+          </Checkbox>
+          <Checkbox checked={form.undo} onChange={(undo) => edit({ undo })}>
+            Allow undo
+          </Checkbox>
         </>
       ),
     },
@@ -207,15 +198,12 @@ export function SettingsDialog({
       content: (
         <>
           <RadioGroup
-            name="card-back"
             legend="Card back"
             options={BACK_OPTIONS}
             value={form.cardBack}
             onChange={(cardBack) => edit({ cardBack })}
-            stacked
           />
           <RadioGroup
-            name="theme"
             legend="Theme"
             options={THEME_OPTIONS}
             value={form.theme}
@@ -228,21 +216,31 @@ export function SettingsDialog({
   ];
 
   return (
-    <Modal title="Settings" onClose={onClose} wide list>
-      <Tabs label="Settings groups" tabs={tabs} initialId={mode ?? undefined} />
-      <div className="row">
-        <button type="button" onClick={onClose}>
-          Cancel
-        </button>
-        <button
-          type="button"
-          className="pri"
-          disabled={!isDealValid}
-          onClick={() => onSave({ ...form, nextDeal: dealNumber })}
-        >
-          Save
-        </button>
-      </div>
+    <Modal
+      title="Settings"
+      onClose={onClose}
+      main={{
+        label: "Save",
+        onClick: () => onSave({ ...form, nextDeal: dealNumber }),
+        disabled: !isDealValid,
+      }}
+      other={{ label: "Cancel", onClick: onClose }}
+      wide
+    >
+      <Tabs keepMounted label="Settings groups" defaultId={mode ?? "classic"}>
+        {tabs.map(({ id, title }) => (
+          <Tabs.Item key={id} id={id}>
+            {title}
+          </Tabs.Item>
+        ))}
+        {tabs.map(({ id, content }) => (
+          <Tabs.Content key={id} id={id}>
+            <Flex column gap="sm">
+              {content}
+            </Flex>
+          </Tabs.Content>
+        ))}
+      </Tabs>
     </Modal>
   );
 }

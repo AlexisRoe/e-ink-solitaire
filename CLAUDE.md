@@ -16,7 +16,7 @@ Offline-first PWA for e-ink tablets in landscape: Classic Solitaire (Klondike), 
 Use `npm ci` to install, then `npm run prepare` once for the git hooks (ADR 0003). Node version: `.nvmrc` (`nvm use`).
 
 ## Architecture
-- React + TypeScript (strict) + Vite + vite-plugin-pwa + zustand (ADR 0001).
+- React + TypeScript (strict) + Vite + vite-plugin-pwa + zustand (ADR 0001), controls and fonts from `e-ink-ui-lib` (ADR 0008).
 - `src/engine/`: pure rules behind one `Rules` interface; `src/stores/`: game, history, settings with validated localStorage persistence (`src/storage/`); `src/features/`: cards, table, start, dialogs; `src/app/`: composition.
 - A game is its deck plus its actions; the table is always replayed (ADR 0002). Changes to rules or automatic moves can invalidate stored games.
 - Components only render (plus local UI state); behaviour lives in hooks, calculations in pure `*.utils.ts`.
@@ -24,11 +24,12 @@ Use `npm ci` to install, then `npm run prepare` once for the git hooks (ADR 0003
 - Persisted field names never change without a migration. Every change of the game is persisted at once, because updates reload the app without a prompt.
 
 ## UI rules
-- Plain CSS in `src/styles/app.css` with the theme tokens `--paper`, `--ink`, `--mid`, `--soft`, `--veil`; light is the default theme.
+- Outside the card table, use the components of `e-ink-ui-lib` before writing own ones. A newly used component needs its stylesheet in `src/styles/eink-ui-lib.css`.
+- Plain CSS in `src/styles/app.css` with the theme tokens `--paper`, `--ink`, `--mid`, `--soft`, `--veil`, which also set the library's tokens; light is the default theme.
 - SVG only through JSX; never `innerHTML` or `dangerouslySetInnerHTML`.
 - No CSS transitions, fades or running clocks (e-ink). A tap only changes the piles involved (ADR 0005).
-- In a row of buttons the main action (`className="pri"`) is always on the right.
-- Dropdowns use `Dropdown` (`src/features/dialogs/dropdown.component.tsx`), never the native `<select>`, whose list cannot be styled.
+- In a row of buttons the main action (filled `Button`, `main` of `Modal`) is always on the right.
+- Dropdowns use the library's `Select`, never the native `<select>`, whose list cannot be styled.
 - No information by colour: red suits are outlined, black suits solid.
 
 ## File naming
@@ -42,7 +43,7 @@ Suffix states the purpose: `*.component.tsx`, `*.hook.ts`, `*.store.ts`, `*.util
 
 ## Security
 - Keep `public/_headers` CSP strict; no third-party origins, no `eval`.
-- Pin exact dependency versions; justify new ones in an ADR. Pin GitHub Actions to SHAs.
+- Pin exact dependency versions; justify new ones in an ADR. New versions must be 7 days old, except `e-ink-ui-lib` (ADR 0008). Pin GitHub Actions to SHAs.
 - Never commit secrets, never bypass the hooks.
 
 ## Git and releases
