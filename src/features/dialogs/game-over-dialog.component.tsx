@@ -1,7 +1,9 @@
+import { Input, Text } from "e-ink-ui-lib";
 import { useState } from "react";
 import { NAME_MAX_LENGTH } from "@/config/app.config";
 import { MODE_NAMES } from "@/engine/options.constants";
 import type { Game } from "@/stores/game.types";
+import { type Figure, Figures } from "./figures.component";
 import { formatDuration, setupText } from "./game-text.utils";
 import { Modal } from "./modal.component";
 
@@ -34,59 +36,40 @@ export function GameOverDialog({
   // Stays on after leaving the field, so the buttons do not move away under a tap.
   const [typing, setTyping] = useState(false);
   const finish = () => onFinish(name.trim());
+  const figures: Figure[] = [
+    ["Moves", moves],
+    ["Time", formatDuration(game.playedMs)],
+  ];
+
+  if (score !== null) figures.unshift(["Score", score]);
 
   return (
     <Modal
       title={game.status === "won" ? "You won!" : "Game given up"}
       onClose={finish}
+      main={{ label: "Save", onClick: finish }}
+      other={{ label: "Save and play again", onClick: () => onAgain(name.trim()) }}
       centered
       typing={typing}
     >
-      <p>
+      <Text>
         {MODE_NAMES[game.setup.mode]} ({setupText(game.setup)}
         {game.dealNumber !== null && `, deal ${game.dealNumber}`})
-      </p>
-      <dl className="result spread">
-        {score !== null && (
-          <div>
-            <dt>Score</dt>
-            <dd>{score}</dd>
-          </div>
-        )}
-        <div>
-          <dt>Moves</dt>
-          <dd>{moves}</dd>
-        </div>
-        <div>
-          <dt>Time</dt>
-          <dd>{formatDuration(game.playedMs)}</dd>
-        </div>
-      </dl>
-      <label className="name-field">
-        Your name
-        <input
-          type="text"
-          className="name"
-          maxLength={NAME_MAX_LENGTH}
-          size={NAME_MAX_LENGTH}
-          autoComplete="off"
-          value={name}
-          onFocus={() => setTyping(true)}
-          onChange={(event) => setName(event.target.value)}
-          onKeyDown={(event) => {
-            if (event.key === "Enter") finish();
-          }}
-        />
-        <small>up to {NAME_MAX_LENGTH} characters</small>
-      </label>
-      <div className="row">
-        <button type="button" onClick={() => onAgain(name.trim())}>
-          Save and play again
-        </button>
-        <button type="button" className="pri" onClick={finish}>
-          Save
-        </button>
-      </div>
+      </Text>
+      <Figures figures={figures} />
+      <Input
+        maxLength={NAME_MAX_LENGTH}
+        autoComplete="off"
+        useClear={false}
+        value={name}
+        onFocus={() => setTyping(true)}
+        onChange={setName}
+        onKeyDown={(event) => {
+          if (event.key === "Enter") finish();
+        }}
+      >
+        Your name (up to {NAME_MAX_LENGTH} characters)
+      </Input>
     </Modal>
   );
 }

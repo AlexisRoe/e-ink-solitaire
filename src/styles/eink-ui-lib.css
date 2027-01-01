@@ -1,0 +1,24 @@
+/* Design tokens and the used components of e-ink-ui-lib. Its style.css would add 2 MB of fonts
+   and a reset without focus outlines (ADR 0008). */
+@import "e-ink-ui-lib/css/tokens.css";
+@import "e-ink-ui-lib/css/button.css";
+@import "e-ink-ui-lib/css/card.css";
+@import "e-ink-ui-lib/css/checkbox.css";
+@import "e-ink-ui-lib/css/container.css";
+@import "e-ink-ui-lib/css/description.css";
+@import "e-ink-ui-lib/css/flex.css";
+@import "e-ink-ui-lib/css/grid.css";
+@import "e-ink-ui-lib/css/input.css";
+@import "e-ink-ui-lib/css/label.css";
+@import "e-ink-ui-lib/css/link.css";
+@import "e-ink-ui-lib/css/list.css";
+@import "e-ink-ui-lib/css/modal.css";
+@import "e-ink-ui-lib/css/page.css";
+@import "e-ink-ui-lib/css/radio-input.css";
+@import "e-ink-ui-lib/css/segmented.css";
+@import "e-ink-ui-lib/css/select.css";
+@import "e-ink-ui-lib/css/state.css";
+@import "e-ink-ui-lib/css/table.css";
+@import "e-ink-ui-lib/css/tabs.css";
+@import "e-ink-ui-lib/css/text.css";
+@import "e-ink-ui-lib/css/title.css";

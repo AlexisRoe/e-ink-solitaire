@@ -1,3 +1,4 @@
+import { Button, Flex, Text } from "e-ink-ui-lib";
 import { Modal } from "./modal.component";
 
 /** Props of {@link MenuDialog}. */
@@ -26,26 +27,23 @@ export function MenuDialog({
   onClose,
 }: MenuDialogProps) {
   return (
-    <Modal title="Menu" onClose={onClose}>
-      <div className="row">
-        <button type="button" onClick={onRules}>
+    <Modal
+      title="Menu"
+      onClose={onClose}
+      main={{ label: "Back to game", onClick: onClose }}
+      other={{ label: started ? "Give up" : "Choose another game", onClick: onGiveUp }}
+    >
+      <Flex gap="sm">
+        <Button.Outlined fullWidth onClick={onRules}>
           Rules
-        </button>
-        <button type="button" onClick={onSettings}>
+        </Button.Outlined>
+        <Button.Outlined fullWidth onClick={onSettings}>
           Settings
-        </button>
-        <button type="button" onClick={onHistory}>
+        </Button.Outlined>
+        <Button.Outlined fullWidth onClick={onHistory}>
           History
-        </button>
-      </div>
-      <div className="row">
-        <button type="button" onClick={onGiveUp}>
-          {started ? "Give up" : "Choose another game"}
-        </button>
-        <button type="button" className="pri" onClick={onClose}>
-          Back to game
-        </button>
-      </div>
+        </Button.Outlined>
+      </Flex>
     </Modal>
   );
 }
@@ -76,16 +74,13 @@ export function ConfirmDialog({
   onCancel,
 }: ConfirmDialogProps) {
   return (
-    <Modal title={title} onClose={onCancel}>
-      <p>{text}</p>
-      <div className="row">
-        <button type="button" onClick={onConfirm}>
-          {confirm}
-        </button>
-        <button type="button" className="pri" onClick={onCancel}>
-          {cancel}
-        </button>
-      </div>
+    <Modal
+      title={title}
+      onClose={onCancel}
+      main={{ label: cancel, onClick: onCancel }}
+      other={{ label: confirm, onClick: onConfirm }}
+    >
+      <Text>{text}</Text>
     </Modal>
   );
 }

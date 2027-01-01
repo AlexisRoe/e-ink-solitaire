@@ -1,4 +1,18 @@
-import { type ReactNode, useEffect, useRef } from "react";
+import { Flex, Title, Modal as UiModal, useEventListener } from "e-ink-ui-lib";
+import type { ReactNode } from "react";
+
+/** An open dropdown, which Escape closes before the dialog. */
+const OPEN_DROPDOWN = '[aria-haspopup="listbox"][aria-expanded="true"]';
+
+/** A button in the footer of a {@link Modal}. */
+export interface DialogAction {
+  /** Text on the button. */
+  label: string;
+  /** Called on a tap. */
+  onClick: () => void;
+  /** The button cannot be used now. */
+  disabled?: boolean;
+}
 
 /** Props of {@link Modal}. */
 interface ModalProps {
@@ -6,14 +20,16 @@ interface ModalProps {
   title: string;
   /** Called on Escape. */
   onClose: () => void;
+  /** Main action, a filled button on the right of the footer. */
+  main: DialogAction;
+  /** Other action, an outlined button on the left of the footer. */
+  other?: DialogAction;
   /** Dialog content. */
   children: ReactNode;
   /** Control in the top right corner, next to the heading. */
   corner?: ReactNode;
   /** Use the wide box, e.g. for a row of tabs. */
   wide?: boolean;
-  /** Keep everything but the `.scroll` area in place, e.g. for a long list. */
-  list?: boolean;
   /** Fixed height, so the box never resizes with its content. */
   tall?: boolean;
   /** Centre the content, e.g. for the result of a game. */
@@ -22,58 +38,59 @@ interface ModalProps {
   typing?: boolean;
 }
 
-/** Modal dialog shell: veil, framed box, focus on open, Escape closes. */
+/** Modal dialog: heading and footer buttons stay in place, the content scrolls. Escape closes it. */
 export function Modal({
   title,
   onClose,
+  main,
+  other,
   children,
   corner,
   wide = false,
-  list = false,
   tall = false,
   centered = false,
   typing = false,
 }: ModalProps) {
-  const boxRef = useRef<HTMLDivElement>(null);
+  // While capturing, so an open dropdown is still there to be seen.
+  useEventListener(
+    "keydown",
+    (event) => {
+      if (event.key === "Escape" && !document.querySelector(OPEN_DROPDOWN)) onClose();
+    },
+    window,
+    true,
+  );
 
-  useEffect(() => {
-    boxRef.current?.focus();
-  }, []);
-
-  useEffect(() => {
-    /** Closes the dialog on Escape. */
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") onClose();
-    };
-    document.addEventListener("keydown", onKey);
-
-    return () => document.removeEventListener("keydown", onKey);
-  }, [onClose]);
-
-  const boxClass = ["box", wide && "wide", list && "list", tall && "tall", centered && "centered"]
+  const boxClass = [
+    "box",
+    wide && "wide",
+    tall && "tall",
+    centered && "centered",
+    typing && "typing",
+  ]
     .filter(Boolean)
     .join(" ");
 
   return (
-    <div className={typing ? "dlg typing" : "dlg"}>
-      <div
-        className={boxClass}
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="dlg-title"
-        tabIndex={-1}
-        ref={boxRef}
-      >
-        {corner ? (
-          <div className="head">
-            <h2 id="dlg-title">{title}</h2>
-            {corner}
-          </div>
-        ) : (
-          <h2 id="dlg-title">{title}</h2>
-        )}
-        {children}
-      </div>
-    </div>
+    <UiModal
+      open
+      aria-label={title}
+      className={boxClass}
+      title={
+        <Flex justify={centered ? "center" : "space-between"} align="center">
+          <Title size="2">{title}</Title>
+          {corner}
+        </Flex>
+      }
+      scrollBody
+      closeOnOverlayClick={false}
+      // The library calls these after a tap on the two footer buttons.
+      onClosed={other?.onClick ?? onClose}
+      onAccept={main.onClick}
+    >
+      {children}
+      {other && <UiModal.CloseButton disabled={other.disabled}>{other.label}</UiModal.CloseButton>}
+      <UiModal.ActionButton disabled={main.disabled}>{main.label}</UiModal.ActionButton>
+    </UiModal>
   );
 }

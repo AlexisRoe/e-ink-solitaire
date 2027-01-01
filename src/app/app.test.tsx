@@ -220,7 +220,7 @@ describe("settings", () => {
     const { container } = render(<App />);
     await click("Menu");
     await click("Settings", dialog());
-    const draw = screen.getByRole("group", { name: "Cards turned at once" });
+    const draw = screen.getByRole("radiogroup", { name: "Cards turned at once" });
     await userEvent.click(within(draw).getByRole("radio", { name: "3" }));
     await userEvent.click(screen.getByRole("tab", { name: "Display" }));
     await userEvent.click(screen.getByRole("radio", { name: "Dots" }));
@@ -257,8 +257,13 @@ describe("history", () => {
     render(<App />);
     await click("History");
     expect(dialog().getByRole("cell", { name: "ALEX" })).toBeInTheDocument();
-    expect(screen.getByTestId("stats")).toHaveTextContent("Played1Won0 (0 %)");
-    await userEvent.click(screen.getByRole("combobox", { name: "Show" }));
+    expect(screen.getByTestId("figures")).toHaveTextContent("Played1Won0 (0 %)");
+    await userEvent.click(screen.getByRole("button", { name: "Show" }));
+    await userEvent.keyboard("{Escape}");
+    expect(screen.queryByRole("listbox")).toBeNull();
+    expect(screen.getByRole("dialog", { name: "History" })).toBeInTheDocument();
+
+    await userEvent.click(screen.getByRole("button", { name: "Show" }));
     await userEvent.click(screen.getByRole("option", { name: "FreeCell" }));
     expect(dialog().getByText("No games of FreeCell yet")).toBeInTheDocument();
 

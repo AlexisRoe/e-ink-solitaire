@@ -1,6 +1,6 @@
 {
   "name": "e-ink-solitaire",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "description": "Offline-first solitaire PWA for e-ink tablets: Classic, Spider and FreeCell",
   "keywords": [
     "react",
@@ -41,7 +41,9 @@
     "node": ">=26.15.1"
   },
   "dependencies": {
-    "@fontsource/atkinson-hyperlegible": "5.3.1",
+    "@fontsource/inter": "5.3.1",
+    "@fontsource/jetbrains-mono": "5.3.1",
+    "e-ink-ui-lib": "1.8.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "zustand": "5.1.1"

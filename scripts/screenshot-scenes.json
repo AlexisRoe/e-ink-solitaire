@@ -2463,7 +2463,7 @@
       },
       {
         "click": "Give up",
-        "within": ".dlg button"
+        "within": "[role=\"dialog\"] button"
       }
     ]
   },

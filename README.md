@@ -41,7 +41,7 @@ Classic Solitaire, Spider and FreeCell for e-ink tablets, in pure black and whit
 
 ## Security by Design
 
-- **Development:** exact dependency versions, `npm ci`, npm lifecycle scripts off, GitHub Actions pinned to commit SHAs, Dependabot with a 7-day cooldown. Git hooks scan every commit for secrets ([ADR 0003](docs/decisions/0003-git-hooks.md)).
+- **Development:** exact dependency versions, `npm ci`, npm lifecycle scripts off, GitHub Actions pinned to commit SHAs, Dependabot with a 7-day cooldown, except for the author's own [e-ink-ui-lib](https://github.com/AlexisRoe/e-ink-ui-lib) ([ADR 0008](docs/decisions/0008-e-ink-ui-lib.md)). Git hooks scan every commit for secrets ([ADR 0003](docs/decisions/0003-git-hooks.md)).
 - **Pipelines:** separate workflows for lint, tests, build, security (dependency review, npm audit and signatures, gitleaks, zizmor) and CodeQL.
 - **Delivery:** static files on Cloudflare with a strict Content-Security-Policy: own origin only, no inline scripts, no `eval`, Trusted Types required ([`public/_headers`](public/_headers)).
 - **Privacy:** no backend, no analytics, no third-party origin. Data stays in the browser's local storage and is validated when loaded.
