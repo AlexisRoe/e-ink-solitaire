@@ -1,6 +1,6 @@
 {
   "name": "e-ink-solitaire",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Offline-first solitaire PWA for e-ink tablets: Classic, Spider and FreeCell",
   "keywords": [
     "react",
@@ -31,37 +31,37 @@
     "test:watch": "vitest",
     "coverage": "vitest run --coverage",
     "security": "npm audit --audit-level=high && npm audit signatures",
-    "outdated": "npm outdated | grep -vE \"typescript|@types/node\" || true",
+    "outdated": "npm outdated | grep -v \"@types/node\" || true",
     "check": "npm run lint && npm run typecheck && npm run coverage && npm run build",
     "screenshots": "node scripts/screenshots.mjs",
     "prepare": "husky"
   },
   "private": true,
   "engines": {
-    "node": ">=24.17.0"
+    "node": ">=26.15.1"
   },
   "dependencies": {
     "@fontsource/atkinson-hyperlegible": "5.3.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "zustand": "5.1.0"
+    "zustand": "5.1.1"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.11",
+    "@biomejs/biome": "2.6.12",
     "@commitlint/cli": "21.3.0",
     "@commitlint/config-conventional": "21.3.0",
     "@testing-library/jest-dom": "8.0.0",
     "@testing-library/react": "16.3.3",
     "@testing-library/user-event": "14.6.15",
-    "@types/node": "24.0.0",
+    "@types/node": "26.6.12",
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
-    "@vitejs/plugin-react": "6.3.1",
+    "@vitejs/plugin-react": "6.4.0",
     "@vitest/coverage-v8": "5.1.2",
     "husky": "9.1.7",
     "jsdom": "31.3.0",
-    "typescript": "6.0.3",
-    "vite": "8.4.4",
+    "typescript": "7.1.2",
+    "vite": "8.4.6",
     "vite-plugin-pwa": "2.0.0",
     "vitest": "5.1.2"
   }

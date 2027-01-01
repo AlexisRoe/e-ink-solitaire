@@ -68,7 +68,7 @@ A game is stored as its deck and its list of actions; the table is always the re
 
 ## Development
 
-Requirements: Node.js as in `.nvmrc` (24.17.0), npm and [gitleaks](https://github.com/gitleaks/gitleaks) (`brew install gitleaks`).
+Requirements: Node.js as in `.nvmrc` (26.15.1), npm and [gitleaks](https://github.com/gitleaks/gitleaks) (`brew install gitleaks`).
 
 ```sh
 nvm use
